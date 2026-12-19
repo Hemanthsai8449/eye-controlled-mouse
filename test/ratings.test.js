@@ -6,8 +6,8 @@ import { installerDownloads } from "../api/downloads.js";
 
 const id = randomUUID().replaceAll("-", "");
 test("only accepts one through five and a random UUID4", () => {
-  for (const stars of [1, 2, 3, 4, 5]) assert.ok(validVote({ id, stars }));
-  for (const stars of [-1, 0, 6, 3.5, "4", true, null]) assert.ok(!validVote({ id, stars }));
+  for (const stars of [1, 2, 3, 3.5, 4, 4.4, 5]) assert.ok(validVote({ id, stars }));
+  for (const stars of [-1, 0, 6, 3.55, "4", true, null]) assert.ok(!validVote({ id, stars }));
   assert.ok(!validVote({ id: "../vote", stars: 5 }));
   assert.ok(!validVote(null));
 });
@@ -31,6 +31,12 @@ test("empty, concurrent duplicate, conflicting retry, multiple pages", async () 
   assert.deepEqual(await db.summary(), {count: 1, average: 1});
   await db.submit({id: randomUUID().replaceAll("-", ""), stars: 4});
   assert.deepEqual(await db.summary(), {count: 2, average: 2.5});
+  files.clear();
+  await db.submit({id, stars: 4.4});
+  await db.submit({id, stars: 4.4});
+  assert.deepEqual(await db.summary(), {count: 1, average: 4.4});
+  files.set("legacy", {size: 3});
+  assert.deepEqual(await db.summary(), {count: 2, average: 3.7});
 });
 
 test("counts only published Windows installer assets across releases", async () => {
