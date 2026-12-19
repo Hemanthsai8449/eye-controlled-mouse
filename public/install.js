@@ -8,6 +8,6 @@ if (!/Windows NT/i.test(navigator.userAgent) || navigator.userAgentData?.mobile 
   navLink.textContent = 'Requirements';
 } else {
   action.addEventListener('click', () => {
-    feedback.textContent = 'When the download finishes, open GazeMouseSetup.exe and choose Install Gaze Mouse.';
+    feedback.textContent = 'Open GazeMouseSetup.exe and select Install Gaze Mouse. Setup adds an Eye Controlled Mouse icon to your desktop.';
   });
 }

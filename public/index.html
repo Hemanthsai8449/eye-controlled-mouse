@@ -29,7 +29,7 @@
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10 or 11 (x64)",
       "description": "Download Eye Controlled Mouse for Windows 10 and 11. Use your webcam to move the cursor with your eyes, calibrate your gaze and double-click with a blink.",
-      "downloadUrl": "https://github.com/Hemanthsai8449/eye-controlled-mouse/releases/download/v1.0.0/GazeMouseSetup.exe",
+      "downloadUrl": "https://github.com/Hemanthsai8449/eye-controlled-mouse/releases/download/v1.0.1/GazeMouseSetup.exe",
       "screenshot": "https://eyecontrolledmouse.vercel.app/preview.png",
       "softwareRequirements": "Built-in or USB webcam",
       "fileSize": "146.7 MiB"
@@ -53,9 +53,9 @@
 <div class="copy" id="download"><div class="label">WINDOWS DESKTOP APP</div>
 <h1>Eye Controlled <em>Mouse</em> <span>Using Regression Based Gaze Estimation</span></h1>
 <p>Move your cursor with your eyes and double-click with a deliberate blink. Video from your webcam stays on your PC.</p>
-<div id="install"><a class="cta" href="https://github.com/Hemanthsai8449/eye-controlled-mouse/releases/download/v1.0.0/GazeMouseSetup.exe"><svg aria-hidden="true"><use href="#win"/></svg><span>Download for Windows</span></a>
+<div id="install"><a class="cta" href="https://github.com/Hemanthsai8449/eye-controlled-mouse/releases/download/v1.0.1/GazeMouseSetup.exe"><svg aria-hidden="true"><use href="#win"/></svg><span>Download for Windows</span></a>
 <a class="learn" href="#setup">View setup guide</a></div>
-<small id="note">Windows 10 or 11 &nbsp; · &nbsp; x64 &nbsp; · &nbsp; 146.7 MiB</small>
+<small id="note">Windows 10 or 11 &nbsp; · &nbsp; x64 &nbsp; · &nbsp; 146.7 MiB &nbsp; · &nbsp; Setup (.exe)</small>
 <div id="download-status" role="status"></div>
 </div>
 <div class="art" aria-hidden="true"><canvas width="1440" height="1296"></canvas><svg viewBox="0 0 600 540" class="overlay"><path d="M68 123V90H101 M499 90H532V123 M68 415V448H101 M499 448H532V415" fill="none" stroke="#537cfb" stroke-width="1.6"/><g transform="translate(383 312) rotate(-12)"><path d="M0 0L7 77L25 58L40 89L55 82L40 51L67 49Z" fill="#2459fd" stroke="white" stroke-width="5" stroke-linejoin="round"/></g></svg></div>
@@ -63,7 +63,7 @@
 <section class="steps" id="setup"><div class="label">SETUP GUIDE</div><h2>From download to first click</h2>
 <div class="tour">
 <div class="choices" role="group" aria-label="Choose a screen to preview">
-<button aria-pressed="true" data-screen="setup" aria-controls="screen"><b>01</b><strong>Run the installer</strong><span>Open GazeMouseSetup.exe from Downloads. Select Install Gaze Mouse, then Open Gaze Mouse. Choose Try preview in the app.</span></button>
+<button aria-pressed="true" data-screen="setup" aria-controls="screen"><b>01</b><strong>Run the installer</strong><span>Open GazeMouseSetup.exe and select Install Gaze Mouse. Double-click the Eye Controlled Mouse icon on your desktop, then choose Try preview.</span></button>
 <button aria-pressed="false" data-screen="preview" aria-controls="screen"><b>02</b><strong>Practice in preview</strong><span>Follow the dots, then select Start preview. Look around to move the dot on the map while your Windows pointer stays still.</span></button>
 <button aria-pressed="false" data-screen="ready" aria-controls="screen"><b>03</b><strong>Take control</strong><span>Choose Set up control, then Enable cursor control. Press Space in the app to pause or resume.</span></button>
 </div>
@@ -71,8 +71,8 @@
 </div></section>
 <section class="info" id="requirements"><div><div class="label">COMPATIBILITY</div><h2>What you need</h2></div><ul><li>Windows 10 or 11 on an x64 PC</li><li>A built-in or USB webcam with camera access enabled</li><li>Even lighting and a clear view of both eyes</li></ul></section>
 <section class="info" id="help"><div><div class="label">SUPPORT</div><h2>Common questions</h2></div><div>
-<details><summary>How do I check the installer?</summary><p>This build is unsigned. Windows may show an unknown publisher warning. Only run the file if you trust its source. To check its SHA-256 hash, open PowerShell in Downloads and run <code>Get-FileHash .\GazeMouseSetup.exe</code>. Compare the result with the value below.</p><code id="hash">FC2421E7D922D5C26FC029F82E731D8914334641FC5C1117709A131B92A70B5C</code></details>
-<details><summary>Do I need to install Python?</summary><p>No. The installer includes Python and the tracking model. It adds a Gaze Mouse shortcut to your desktop. After installation, tracking works offline.</p></details>
+<details><summary>How do I check the installer?</summary><p>This build is unsigned. Windows may show an unknown publisher warning. Only run the file if you trust its source. To check its SHA-256 hash, open PowerShell in Downloads and run <code>Get-FileHash .\GazeMouseSetup.exe</code>. Compare the result with the value below.</p><code id="hash">6A6A6DFC30F34F0DF812BBCE44ECA720E4D44B5B20C17DCA615C7DB45E53E0FC</code></details>
+<details><summary>Do I need to install Python?</summary><p>No. The installer includes Python and the tracking model. Setup adds a desktop shortcut automatically. On upgrade, it reuses your existing Gaze Mouse shortcut. After installation, tracking works offline.</p></details>
 <details><summary>Does my camera feed leave my PC?</summary><p>The app processes video locally. Pressing S saves a snapshot in the Gaze Mouse Output folder on your desktop.</p></details>
 <details><summary>What if the pointer stops?</summary><p>Face the camera and open both eyes. After a longer interruption, focus Gaze Mouse and press Space to resume. Press R to refresh alignment, or C to recalibrate.</p></details>
 <details><summary>How do I double-click?</summary><p>Look at the target, close both eyes for about half a second, then reopen them. Practice in preview first.</p></details>
