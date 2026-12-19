@@ -1,6 +1,6 @@
 # Eye Controlled Mouse Using Regression Based Gaze Estimation
 
-[Visit the website](https://eyecontrolledmouse.vercel.app/) or [download the Windows installer](https://github.com/Hemanthsai8449/eye-controlled-mouse/releases/download/v1.0.1/GazeMouseSetup.exe).
+[Visit the website](https://eyecontrolledmouse.vercel.app/) or [download the Windows installer](https://github.com/Hemanthsai8449/eye-controlled-mouse/releases/download/v1.1.0/GazeMouseSetup.exe).
 
 The desktop app uses a webcam to control the pointer on a Windows 10 or 11 x64 PC. Start in preview mode to practice before enabling cursor control. Camera frames are processed locally.
 
@@ -12,8 +12,12 @@ The desktop app uses a webcam to control the pointer on a Windows 10 or 11 x64 P
 
 SHA-256 for the Windows installer
 
-`6a6a6dfc30f34f0df812bbce44eca720e4d44b5b20c17dca615c7db45e53e0fc`
+`e773a6674b8ea066a2181b439430f9fdc8f501ebd0b20580dc77e4a9cfa57c8a`
 
 ## Website
 
-This repository contains the static installation website. The Windows package is attached to the GitHub release. Run `python -m http.server 8000 --directory public` to preview the page. Vercel serves the files in `public` without a build step.
+The site serves `public/` and two Vercel Functions. Run `npm ci`, then `npm test`. Use `vercel dev` with a private development Blob store to preview the full page.
+
+Version 1.1 asks for a one-time 1–5 star rating on exit after 10 seconds of tracking. Closing without submitting leaves the rating required on the next launch. The app remembers a submitted rating in the Windows profile and retries pending uploads when it starts. It sends only the score and a random ID.
+
+`/api/ratings` stores one private record per hashed ID using the linked Vercel Blob store. Its public response contains only the average and count. `/api/downloads` counts GitHub installer downloads across published releases, including repeat downloads. It does not measure installations or unique people.
